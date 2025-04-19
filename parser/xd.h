@@ -1,0 +1,19 @@
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct s_token {
+	char	*value;
+	struct s_token *next;
+}	t_token;
+
+typedef struct s_redirect {
+	char	*filename;
+	int		type; // (0: >, 1: >>, 2: <, 3: <<)
+	struct s_redirect	*next;
+}	t_redirect;
+
+typedef struct s_command {
+	char	**argv;
+	t_redirect	*redirects; // linked list of redirections
+	struct s_command *next; // for pipelines
+}	t_command;

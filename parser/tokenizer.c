@@ -1,9 +1,4 @@
-#include <stdlib.h>
-
-typedef struct s_token {
-	char	*value;
-	struct s_token *next;
-}	t_token;
+#include "xd.h"
 
 int	is_operator(char c)
 {
