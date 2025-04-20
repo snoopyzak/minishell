@@ -1,24 +1,5 @@
 #include "xd.h"
 
-int	is_operator(char c)
-{
-	if (c == '|' || c == '<' || c == '>')
-		return 1;
-	return 0;
-}
-
-char	*ft_substr(const char *src, int start, int len)
-{
-	char	*substring;
-
-	substring = (char *)malloc(sizeof(char) * (len+1));
-	if (!substring)
-		return NULL;
-	ft_strncpy(substring, src + start, len);
-	substring[len] = '\0';
-	return (substring);
-}
-
 t_token	*add_token(t_token *last, char *value)
 {
 	t_token *new = malloc(sizeof(t_token));
@@ -27,11 +8,6 @@ t_token	*add_token(t_token *last, char *value)
 	if (last)
 		last->next = new;
 	return new;
-}
-
-int	isspace(char c)
-{
-	return (c == ' ');
 }
 
 t_token	*tokenize(const char *input)
