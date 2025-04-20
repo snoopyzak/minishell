@@ -9,12 +9,12 @@ int	is_redir(char *s)
 int	redir_type(char	*s)
 {
 	if (!ft_strcmp(s, ">"))
-		return 0;
+		return REDIR_IN;
 	if (!ft_strcmp(s, ">>"))
-		return 1;
+		return REDIR_OUT;
 	if (!ft_strcmp(s, "<"))
-		return 2;
-	return 3; // "<<"
+		return REDIR_APPEND;
+	return REDIR_HEREDOC; // "<<"
 }
 
 int	isspace(char c)

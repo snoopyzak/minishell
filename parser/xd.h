@@ -3,6 +3,11 @@
 #include <unistd.h>
 #include <fcntl.h>
 
+#define	REDIR_IN 0
+#define	REDIR_OUT 1
+#define	REDIR_APPEND 2
+#define	REDIR_HEREDOC 3
+
 typedef struct s_token {
 	char	*value;
 	struct s_token *next;
