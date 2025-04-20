@@ -1,22 +1,5 @@
 #include "xd.h"
 
-int	is_redir(char *s)
-{
-	return (!strcmp(s, ">") || !strcmp(s, "<") 
-		|| !strcmp(s, "<<") || !strcmp(s, ">>"));
-}
-
-int	redir_type(char	*s)
-{
-	if (!strcmp(s, ">"))
-		return 0;
-	if (!strcmp(s, ">>"))
-		return 1;
-	if (!strcmp(s, "<"))
-		return 2;
-	return 3; // "<<"
-}
-
 t_redirect	*add_redir(t_redirect *list, char *filename, int type)
 {
 	t_redirect	*new = malloc(sizeof(t_redirect));
@@ -64,27 +47,42 @@ t_command	*add_command(t_command *list, t_command *new)
 t_command	*parse_tokens(t_token *tokens)
 {
 	t_command	*cmds = NULL;
-	t_command	*cur = NULL;
+
+	// pipe at the beginning
+	if (tokens && ft_strcmp(tokens->value, "|") == 0)
+	{
+		write(2, "parse error: empty command before pipe\n", 39);
+		return (NULL);
+	}
 
 	while (tokens)
 	{
-		t_command	*cmd = calloc(1, sizeof(t_command));
+		t_command	*cmd = ft_calloc(1, sizeof(t_command));
 
-		while (tokens && strcmp(tokens->value, "|") != 0)
+		while (tokens && ft_strcmp(tokens->value, "|") != 0)
 		{
 			if (is_redir(tokens->value))
 			{
 				int	type = redir_type(tokens->value);
 				tokens = tokens->next;
-				if (!tokens)
-					break ;
+				if (!tokens || is_redir(tokens->value) || ft_strcmp(tokens->value, "|") == 0)
+				{
+					write(2, "parse error: invalid redirection\n", 33);
+					return (NULL);
+				}
 				cmd->redirects = add_redir(cmd->redirects, tokens->value, type);
 			}
 			else
-				cmd->argv = argv_add(cmd->argv, tokens->value);
+				cmd->argv = argv_add(cmd->argv, expand_var(tokens->value));
 			tokens = tokens->next;
 		}
 		cmds = add_command(cmds, cmd);
+		// pipe at the end or double pipe
+		if (tokens && (!tokens->next || ft_strcmp(tokens->next->value, "|") == 0))
+		{
+			write(2, "parse error: empty command after pipe\n", 38);
+			return (NULL);
+		}
 		if (tokens)
 			tokens = tokens->next; // skip '|'
 	}

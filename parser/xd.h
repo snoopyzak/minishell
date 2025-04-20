@@ -1,5 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
 
 typedef struct s_token {
 	char	*value;
@@ -17,3 +19,10 @@ typedef struct s_command {
 	t_redirect	*redirects; // linked list of redirections
 	struct s_command *next; // for pipelines
 }	t_command;
+
+char	*expand_var(char *word);
+char	*create_here_doc(char *delimiter);
+int		is_redir(char *s);
+int		redir_type(char	*s);
+int		isspace(char c);
+int		is_operator(char c);
