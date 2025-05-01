@@ -70,22 +70,14 @@ t_command *parse_tokens(t_token *tokens, int *has_pipe)
                     write(2, "parse error: invalid redirection\n", 33);
                     return (NULL);
                 }
-                if (type == REDIR_HEREDOC)
-                {
-                    char *tmp_file = create_here_doc(tokens->value);
-                    if (!tmp_file)
-                    {
-                        write(2, "heredoc error\n", 14);
-                        return (NULL);
-                    }
-                    cmd->redirects = add_redir(cmd->redirects, tmp_file, type);
-                    free(tmp_file);
-                }
-                else
-                    cmd->redirects = add_redir(cmd->redirects, tokens->value, type);
+                cmd->redirects = add_redir(cmd->redirects, tokens->value, type);
             }
             else
-                cmd->argv = argv_add(cmd->argv, expand_var(tokens->value));
+            {
+                char *expanded = expand_var(tokens->value);
+				cmd->argv = argv_add(cmd->argv, expanded);
+				free(expanded);
+            }
             tokens = tokens->next;
         }
         cmds = add_command(cmds, cmd);
