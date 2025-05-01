@@ -44,7 +44,7 @@ t_command	*add_command(t_command *list, t_command *new)
 	return (list);
 }
 
-t_command *parse_tokens(t_token *tokens)
+t_command *parse_tokens(t_token *tokens, int *has_pipe)
 {
     t_command *cmds = NULL;
 
@@ -53,6 +53,7 @@ t_command *parse_tokens(t_token *tokens)
         write(2, "parse error: empty command before pipe\n", 39);
         return (NULL);
     }
+    *has_pipe = 0;
     while (tokens)
     {
         t_command *cmd = ft_calloc(1, sizeof(t_command));
@@ -95,7 +96,10 @@ t_command *parse_tokens(t_token *tokens)
             return (NULL);
         }
         if (tokens)
+        {
+            *has_pipe = 1;
             tokens = tokens->next; // skip '|'
+        }
     }
     return (cmds);
 }
