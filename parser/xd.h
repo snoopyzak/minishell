@@ -22,8 +22,8 @@ typedef struct s_redirect {
 }	t_redirect;
 
 typedef struct s_command {
-	char	**argv;
-	t_redirect	*redirects; // linked list of redirections
+	char	**argv; // command
+	t_redirect	*redirects; // linked list of redirections 
 	struct s_command *next; // for pipelines
 }	t_command;
 
