@@ -1,4 +1,4 @@
-#include "xd.h"
+#include "minishell.h"
 
 t_redirect	*add_redir(t_redirect *list, char *filename, int type)
 {
