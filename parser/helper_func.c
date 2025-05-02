@@ -1,4 +1,4 @@
-#include "xd.h"
+#include "minishell.h"
 
 int	is_redir(char *s)
 {
