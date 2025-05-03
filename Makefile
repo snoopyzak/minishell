@@ -10,13 +10,11 @@ GNL_DIR = get_next_line
 PARSER_DIR = parser
 
 # Source files
-SRC = $(PARSER_DIR)/main.c
-OBJ = $(SRC:.c=.o)
-
-# Libraries
-LIBFT = $(LIBFT_DIR)/libft.a
+PARSER_SRC = $(wildcard $(PARSER_DIR)/*.c)
 GNL_SRC = $(GNL_DIR)/get_next_line.c $(GNL_DIR)/get_next_line_utils.c
-GNL_OBJ = $(GNL_SRC:.c=.o)
+SRC = $(PARSER_SRC) $(GNL_SRC)
+
+OBJ = $(SRC:.c=.o)
 
 # Headers
 INCLUDES = -I$(LIBFT_DIR) -I$(GNL_DIR) -I$(PARSER_DIR)
@@ -24,18 +22,18 @@ INCLUDES = -I$(LIBFT_DIR) -I$(GNL_DIR) -I$(PARSER_DIR)
 # Rules
 all: $(NAME)
 
-$(NAME): $(OBJ) $(GNL_OBJ) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJ) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJ) $(LIBFT_DIR)/libft.a
+	$(CC) $(CFLAGS) $(OBJ) $(LIBFT_DIR)/libft.a -o $(NAME)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ $(INCLUDES)
 
-$(LIBFT):
+$(LIBFT_DIR)/libft.a:
 	$(MAKE) -C $(LIBFT_DIR)
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	rm -f $(OBJ) $(GNL_OBJ)
+	rm -f $(OBJ)
 
 fclean: clean
 	$(MAKE) -C $(LIBFT_DIR) fclean
