@@ -12,6 +12,7 @@ int	main(void)
 
 	while (1)
 	{
+		setup_signals();
 		write(1, "minishell$ ", 11);
 		line = get_next_line(0); // no readline, works with ctrl-D too
 		if (!line)
