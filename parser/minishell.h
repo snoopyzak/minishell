@@ -33,17 +33,23 @@ typedef struct s_command {
 	struct s_command *next; // for pipelines
 }	t_command;
 
+t_token		*add_token(t_token *last, char *value);
+t_token		*tokenize(const char *input);
 char		*expand_var(char *word);
 char		*create_here_doc(char *delimiter);
 int			is_redir(char *s);
 int			redir_type(char	*s);
 int			ft_isspace(char c);
 int			is_operator(char c);
+int			ft_strcmp(const char *s1, const char *s2);
+char		*ft_strndup(const char *s, size_t n);
 void		setup_signals(void);
 void		handle_sigint(int sig);
-t_token     *tokenize(char *line);
+t_redirect	*add_redir(t_redirect *list, char *filename, int type);
+char		**argv_add(char **argv, char *word);
+t_command	*add_command(t_command *list, t_command *new);
 t_command   *parse_tokens(t_token *tokens, int *has_pipe);
-// void        free_tokens(t_token *tokens);
-// void        free_commands(t_command *cmds);
+void        free_tokens(t_token *tokens);
+void        free_commands(t_command *cmds);
 
 #endif
