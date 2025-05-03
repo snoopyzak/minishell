@@ -21,7 +21,7 @@ char	*jib_line_hh(int fd, char *line)
 	if (!buffer)
 		return (NULL);
 	read_bytes = 1;
-	while (!ft_strchr(line, '\n') && read_bytes > 0)
+	while (!ft_strchrr(line, '\n') && read_bytes > 0)
 	{
 		read_bytes = read(fd, buffer, (size_t)BUFFER_SIZE);
 		if (read_bytes == -1)
@@ -30,7 +30,7 @@ char	*jib_line_hh(int fd, char *line)
 			return (NULL);
 		}
 		buffer[read_bytes] = 0;
-		line = ft_strjoin(line, buffer);
+		line = ft_strjoinn(line, buffer);
 	}
 	free(buffer);
 	return (line);
@@ -50,7 +50,7 @@ char	*li_morah(char *line)
 		free(line);
 		return (NULL);
 	}
-	str = (char *)malloc(sizeof(char) * ((ft_strlen(line) - i) + 1));
+	str = (char *)malloc(sizeof(char) * ((ft_strlenn(line) - i) + 1));
 	if (!str)
 		return (NULL);
 	i++;

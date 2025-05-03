@@ -24,9 +24,9 @@
 # include <unistd.h>
 
 char	*get_next_line(int fd);
-char	*ft_strjoin(char *line, char *buff);
-char	*ft_strchr(char *s, int c);
-size_t	ft_strlen(char *s);
+char	*ft_strjoinn(char *line, char *buff);
+char	*ft_strchrr(char *s, int c);
+size_t	ft_strlenn(char *s);
 char	*li_morah(char *line);
 char	*jib_line_hh(int fd, char *line);
 char	*jib_line_mgad_hh(char *line);
