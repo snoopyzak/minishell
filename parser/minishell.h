@@ -37,7 +37,7 @@ char		*expand_var(char *word);
 char		*create_here_doc(char *delimiter);
 int			is_redir(char *s);
 int			redir_type(char	*s);
-int			isspace(char c);
+int			ft_isspace(char c);
 int			is_operator(char c);
 void		setup_signals(void);
 void		handle_sigint(int sig);
