@@ -1,3 +1,6 @@
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
 #include "../libft/libft.h"
 #include "../get_next_line/get_next_line.h"
 #include <stdlib.h>
@@ -30,11 +33,17 @@ typedef struct s_command {
 	struct s_command *next; // for pipelines
 }	t_command;
 
-char	*expand_var(char *word);
-char	*create_here_doc(char *delimiter);
-int		is_redir(char *s);
-int		redir_type(char	*s);
-int		isspace(char c);
-int		is_operator(char c);
-void	setup_signals(void);
-void	handle_sigint(int sig);
+char		*expand_var(char *word);
+char		*create_here_doc(char *delimiter);
+int			is_redir(char *s);
+int			redir_type(char	*s);
+int			isspace(char c);
+int			is_operator(char c);
+void		setup_signals(void);
+void		handle_sigint(int sig);
+t_token     *tokenize(char *line);
+t_command   *parse_tokens(t_token *tokens, int *has_pipe);
+// void        free_tokens(t_token *tokens);
+// void        free_commands(t_command *cmds);
+
+#endif
