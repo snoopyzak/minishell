@@ -17,7 +17,7 @@ int	redir_type(char	*s)
 	return REDIR_HEREDOC; // "<<"
 }
 
-int	isspace(char c)
+int	ft_isspace(char c)
 {
 	return (c == ' ');
 }
