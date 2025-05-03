@@ -9,7 +9,8 @@ char	*expand_var(char *word)
 
 	if (!word)
 		return (NULL);
-
+	if (word[0] == '$' && word[1] == '?')
+		return (ft_itoa(g_exit_status)); // TODO! free result since itoa allocated mem!
 	len = ft_strlen(word);
 	if (word[0] == '\'' && word[len - 1] == '\'')
 	{
@@ -20,7 +21,12 @@ char	*expand_var(char *word)
 	{
 		// double quotes: strip quotes and expand if starts with $
 		inner = ft_strndup(word + 1, len - 2);
-		if (inner[0] == '$')
+		if (inner && ft_strncmp(inner, "$?", 2) == 0 && inner[2] == '\0')
+		{
+			free(inner);
+			return (ft_itoa(g_exit_status));
+		}
+		if (inner && inner[0] == '$')
 		{
 			val = getenv(inner + 1);
 			free(inner);

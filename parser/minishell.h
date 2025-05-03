@@ -4,11 +4,14 @@
 #include <string.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <signal.h>
 
 #define	REDIR_IN 0
 #define	REDIR_OUT 1
 #define	REDIR_APPEND 2
 #define	REDIR_HEREDOC 3
+
+extern int	g_exit_status;
 
 typedef struct s_token {
 	char	*value;
@@ -33,3 +36,5 @@ int		is_redir(char *s);
 int		redir_type(char	*s);
 int		isspace(char c);
 int		is_operator(char c);
+void	setup_signals(void);
+void	handle_sigint(int sig);
