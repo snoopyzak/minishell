@@ -2,13 +2,24 @@
 
 // define global variable
 int	g_exit_status = 0;
+/*
 
+❗Important
+You now need to replace malloc/calloc inside tokenize, parse_tokens, etc.
+	with gc_alloc(size, &gc) where appropriate. For example:
+
+char *val = gc_alloc(len + 1, &gc);
+
+This way, all allocations go through the GC and are automatically freed.
+
+*/
 int	main(void)
 {
-	char	*line;
-	t_token	*tokens;
-	t_command *cmds;
-	int		has_pipe;
+	char		*line;
+	t_token		*tokens;
+	t_command	*cmds;
+	int			has_pipe;
+	t_gc		*gc;
 
 	while (1)
 	{
@@ -25,8 +36,12 @@ int	main(void)
 			free(line);
 			continue;
 		}
-		tokens = tokenize(line); // your tokenizer
-		cmds = parse_tokens(tokens, &has_pipe); // your parser
+
+		gc = NULL; // reset GC for each loop
+
+		tokens = tokenize(line); // assumes tokenize may call gc_alloc()
+		cmds = parse_tokens(tokens, &has_pipe); // same here
+
 		if (cmds && cmds->argv && cmds->argv[0])
 		{
 			if (ft_strcmp(cmds->argv[0], "echo") == 0 && cmds->argv[1])
@@ -48,6 +63,7 @@ int	main(void)
 		free(line);
 		free_tokens(tokens);
 		free_commands(cmds);
+		gc_free_all(&gc); // clean all GC-tracked memory
 	}
 	return (0);
 }
