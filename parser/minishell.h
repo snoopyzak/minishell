@@ -46,7 +46,7 @@ char		*ft_strndup(const char *s, size_t n);
 void		setup_signals(void);
 void		handle_sigint(int sig);
 t_redirect	*add_redir(t_redirect *list, char *filename, int type);
-char		**argv_add(char **argv, char *word);
+char    	**argv_add(char **argv, const char *value);
 t_command	*add_command(t_command *list, t_command *new);
 t_command   *parse_tokens(t_token *tokens, int *has_pipe);
 void        free_tokens(t_token *tokens);

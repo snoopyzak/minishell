@@ -7,7 +7,8 @@ void	free_tokens(t_token *tokens)
     while (tokens)
     {
         tmp = tokens->next;
-        free(tokens->value);
+        if (tokens->value) // only if not NULL
+            free(tokens->value);
         free(tokens);
         tokens = tmp;
     }
@@ -15,17 +16,20 @@ void	free_tokens(t_token *tokens)
 
 void	free_commands(t_command *cmds)
 {
-    t_command *tmp;
     int i;
+    t_command *tmp;
 
     while (cmds)
     {
         tmp = cmds->next;
-        i = 0;
         if (cmds->argv)
         {
+            i = 0;
             while (cmds->argv[i])
-                free(cmds->argv[i++]);
+            {
+                free(cmds->argv[i]);
+                i++;
+            }
             free(cmds->argv);
         }
         free(cmds);

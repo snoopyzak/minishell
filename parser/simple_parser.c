@@ -15,19 +15,20 @@ t_redirect	*add_redir(t_redirect *list, char *filename, int type)
 	return (list);
 }
 
-char	**argv_add(char **argv, char *word)
+char    **argv_add(char **argv, const char *value)
 {
-	int	i = 0;
+	int     i;
+	char    **new_argv;
+
+    i = 0;
 	while (argv && argv[i])
 		i++;
-	char	**new_argv = malloc(sizeof(char *) * (i + 2));
-	int	j = 0;
-	while (j < i)
-	{
+	new_argv = malloc(sizeof(char *) * (i + 2));
+	if (!new_argv)
+		return (NULL);
+	for (int j = 0; j < i; j++)
 		new_argv[j] = argv[j];
-		j++;
-	}
-	new_argv[i] = word;
+	new_argv[i] = ft_strdup(value); // Duplicates value safely
 	new_argv[i + 1] = NULL;
 	free(argv);
 	return (new_argv);
