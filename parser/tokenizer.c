@@ -18,7 +18,7 @@ t_token	*tokenize(const char *input)
 
 	while (input[i])
 	{
-		while (isspace(input[i]))
+		while (ft_isspace(input[i]))
 			i++;
 		if (input[i] == '\'' || input[i] == '"')
 		{
@@ -48,7 +48,7 @@ t_token	*tokenize(const char *input)
 		else if (input[i])
 		{
 			int	start = i;
-			while (input[i] && !isspace(input[i]) && !is_operator(input[i]) 
+			while (input[i] && !ft_isspace(input[i]) && !is_operator(input[i]) 
 				&& input[i] != '\'' && input[i] != '"')
 					i++;
 			char	*val = ft_substr(input, start, i - start);
