@@ -38,3 +38,20 @@ int	ft_strcmp(const char *s1, const char *s2)
 		i++;
 	return (s1[i] - s2[i]);
 }
+
+char	*ft_strndup(const char *s, size_t n)
+{
+    size_t	i;
+    char	*dup;
+
+	i = 0;
+    while (s[i] && i < n)
+        i++;
+    dup = (char *)malloc(i + 1);
+    if (!dup)
+        return (NULL);
+    for (size_t j = 0; j < i; j++)
+        dup[j] = s[j];
+    dup[i] = '\0';
+    return (dup);
+}
