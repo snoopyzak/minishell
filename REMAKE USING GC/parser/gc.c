@@ -27,6 +27,7 @@ void	gc_free_all(t_gc **gc)
 	{
 		tmp = *gc;
 		*gc = (*gc)->next;
+		// printf("Freeing %p\n", tmp->ptr);
 		free(tmp->ptr);
 		free(tmp);
 	}
