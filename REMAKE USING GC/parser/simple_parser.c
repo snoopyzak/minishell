@@ -32,7 +32,7 @@ char    **argv_add(char **argv, const char *value, t_gc **gc)
 		new_argv[j] = argv[j];
 	new_argv[i] = ft_strdup_gc(value, gc); // Duplicates value safely
 	new_argv[i + 1] = NULL;
-	free(argv);
+	// free(argv);
 	return (new_argv);
 }
 
@@ -79,7 +79,7 @@ t_command *parse_tokens(t_token *tokens, int *has_pipe, t_gc **gc)
             {
                 char *expanded = expand_var(tokens->value, gc);
 				cmd->argv = argv_add(cmd->argv, expanded, gc);
-				free(expanded);
+				// free(expanded);
             }
             tokens = tokens->next;
         }

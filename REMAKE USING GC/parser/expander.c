@@ -23,13 +23,13 @@ char	*expand_var(char *word, t_gc **gc)
 		inner = ft_strndup((word + 1), (len - 2), gc);
 		if (inner && ft_strncmp(inner, "$?", 2) == 0 && inner[2] == '\0')
 		{
-			free(inner);
+			// free(inner);
 			return (ft_itoa_gc(g_exit_status, gc));
 		}
 		if (inner && inner[0] == '$')
 		{
 			val = getenv(inner + 1);
-			free(inner);
+			// free(inner);
 			if (val)
 				return (ft_strdup_gc(val, gc));
 			else
