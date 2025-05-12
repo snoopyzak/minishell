@@ -20,7 +20,7 @@ int	main(void)
 	t_command	*cmds;
 	int			has_pipe;
 	t_gc		*gc;
-
+	
 	while (1)
 	{
 		setup_signals();

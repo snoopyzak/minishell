@@ -10,7 +10,7 @@ char	*expand_var(char *word, t_gc **gc)
 	if (!word)
 		return (NULL);
 	if (word[0] == '$' && word[1] == '?')
-		return (ft_itoa_gc(g_exit_status, gc)); // TODO! free result since itoa allocated mem!
+		return (ft_itoa_gc(g_exit_status, gc));
 	len = ft_strlen(word);
 	if (word[0] == '\'' && word[len - 1] == '\'')
 	{
