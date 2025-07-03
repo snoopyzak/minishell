@@ -3,91 +3,113 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: acben-ka <acben-ka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/01 21:16:50 by zaakrab           #+#    #+#             */
-/*   Updated: 2024/11/01 21:16:51 by zaakrab          ###   ########.fr       */
+/*   Updated: 2025/06/23 16:05:24 by acben-ka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	ifchar(char c, char charset)
+int	is_separator(char c, char *separators)
 {
-	if (c == charset)
-		return (1);
+	int	i;
+
+	i = 0;
+	while (separators[i])
+	{
+		if (c == separators[i])
+			return (1);
+		i++;
+	}
 	return (0);
 }
 
-static int	count_words(const char *string, char charset)
+int	count_word(char const *s1, char *sp)
 {
-	int	count;
 	int	i;
+	int	count;
+	int	check;
 
-	count = 0;
 	i = 0;
-	while (string[i] != 0)
+	count = 0;
+	check = 1;
+	while (s1[i])
 	{
-		while (string[i] && ifchar(string[i], charset))
-			i++;
-		if (string[i] && !ifchar(string[i], charset))
-			count++;
-		while (string[i] && !ifchar(string[i], charset))
-			i++;
+		if (!is_separator(s1[i], sp) && check == 1)
+		{
+			count += 1;
+			check = 0;
+		}
+		else if (is_separator(s1[i], sp))
+			check = 1;
+		i++;
 	}
 	return (count);
 }
 
-static char	*substring(const char *str, int first, int last)
+char	*ft_strsdup(char const *s, size_t *j, char *sp)
 {
-	int		i;
-	char	*sub;
+	char	*result;
+	size_t	i;
+	size_t	k;
 
-	sub = (char *)malloc(sizeof(char) * (last - first + 1));
-	if (sub == NULL)
+	i = *j;
+	while (!is_separator(s[*j], sp) && s[*j])
+		(*j)++;
+	result = (char *)malloc((*j - i + 1) * sizeof(char));
+	if (!result)
 		return (NULL);
-	i = 0;
-	while (first < last)
-		sub[i++] = str[first++];
-	sub[i] = 0;
-	return (sub);
+	k = 0;
+	while (k < *j - i)
+	{
+		result[k] = s[i + k];
+		k++;
+	}
+	result[k] = '\0';
+	return (result);
 }
 
-static void	free_strings(char **strs, int k)
+void	ft_free(char **prr)
 {
 	int	i;
 
 	i = 0;
-	while (i < k)
-		free (strs[i++]);
-	free(strs);
+	while (prr && prr[i])
+	{
+		free(prr[i]);
+		i++;
+	}
+	if (prr)
+		free(prr);
 }
 
-char	**ft_split(const char *s, char c)
+char	**ft_split(char const *s, char *c)
 {
-	int		i[3];
-	char	**strs;
+	t_split	var;
 
-	if (!s)
+	var.i = 0;
+	var.j = -1;
+	var.len_word = count_word(s, c);
+	if (!s || !var.len_word)
 		return (NULL);
-	strs = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
-	if (strs == NULL)
+	var.prr = (char **)ft_calloc((var.len_word + 1), sizeof(char *));
+	if (var.prr == NULL)
 		return (NULL);
-	i[0] = 0;
-	i[2] = 0;
-	while (i[2] < count_words(s, c))
+	while (++var.j < var.len_word)
 	{
-		while (s[i[0]] && ifchar(s[i[0]], c))
-			i[0]++;
-		i[1] = i[0];
-		while (s[i[1]] && !ifchar(s[i[1]], c))
-			i[1]++;
-		strs[i[2]] = substring(s, i[0], i[1]);
-		if (strs[i[2]] == NULL)
-			return (free_strings(strs, i[2]), NULL);
-		i[2]++;
-		i[0] = i[1];
+		while (is_separator(s[var.i], c) && s[var.i])
+			var.i++;
+		if (s[var.i])
+		{
+			var.prr[var.j] = ft_strsdup(s, &var.i, c);
+			if (!var.prr[var.j])
+			{
+				ft_free(var.prr);
+				return (NULL);
+			}
+		}
 	}
-	strs[i[2]] = NULL;
-	return (strs);
+	return (var.prr);
 }
