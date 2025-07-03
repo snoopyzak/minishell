@@ -1,20 +1,32 @@
-#include "minishell.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   helper_func.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 20:47:56 by zaakrab           #+#    #+#             */
+/*   Updated: 2025/05/24 20:47:57 by zaakrab          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	is_redir(char *s)
+#include "../minishell.h"
+
+int	is_redir(const char *s)
 {
-	return (!ft_strcmp(s, ">") || !ft_strcmp(s, "<") 
+	return (!ft_strcmp(s, ">") || !ft_strcmp(s, "<")
 		|| !ft_strcmp(s, "<<") || !ft_strcmp(s, ">>"));
 }
 
 int	redir_type(char	*s)
 {
 	if (!ft_strcmp(s, ">"))
-		return REDIR_IN;
+		return (REDIR_OUT);
 	if (!ft_strcmp(s, ">>"))
-		return REDIR_OUT;
+		return (REDIR_APPEND);
 	if (!ft_strcmp(s, "<"))
-		return REDIR_APPEND;
-	return REDIR_HEREDOC; // "<<"
+		return (REDIR_IN);
+	return (REDIR_HEREDOC);
 }
 
 int	ft_isspace(char c)
@@ -25,8 +37,8 @@ int	ft_isspace(char c)
 int	is_operator(char c)
 {
 	if (c == '|' || c == '<' || c == '>')
-		return 1;
-	return 0;
+		return (1);
+	return (0);
 }
 
 int	ft_strcmp(const char *s1, const char *s2)
@@ -37,21 +49,4 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
 	return (s1[i] - s2[i]);
-}
-
-char	*ft_strndup(const char *s, size_t n)
-{
-    size_t	i;
-    char	*dup;
-
-	i = 0;
-    while (s[i] && i < n)
-        i++;
-    dup = (char *)malloc(i + 1);
-    if (!dup)
-        return (NULL);
-    for (size_t j = 0; j < i; j++)
-        dup[j] = s[j];
-    dup[i] = '\0';
-    return (dup);
 }

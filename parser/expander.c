@@ -1,52 +1,73 @@
-#include "minishell.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expander.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 20:48:15 by zaakrab           #+#    #+#             */
+/*   Updated: 2025/06/02 22:18:49 by zaakrab          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// yes yes yes you know what time it is bruv
-char	*expand_var(char *word)
+#include "../minishell.h"
+
+static void	update_quote_state(char c, bool *in_single, bool *in_double)
 {
-	char	*inner;
-	char	*val;
-	int		len;
+	if (c == '\'' && !*in_double)
+		*in_single = !*in_single;
+	if (c == '"' && !*in_single)
+		*in_double = !*in_double;
+}
 
-	if (!word)
-		return (NULL);
-	if (word[0] == '$' && word[1] == '?')
-		return (ft_itoa(g_exit_status)); // TODO! free result since itoa allocated mem!
-	len = ft_strlen(word);
-	if (word[0] == '\'' && word[len - 1] == '\'')
+void	init_expand_ctx(t_expand_helper *ctx, t_gc **gc,
+	t_env *env, char **res)
+{
+	*res = ft_strdup_gc("", gc);
+	ctx->gc = gc;
+	ctx->env = env;
+	ctx->res = res;
+}
+
+int	handle_expansion(const char *word, int i, t_expand_helper *ctx,
+	bool *in_single)
+{
+	if (word[i + 1] == '"' || word[i + 1] == '\'' || word[i + 1] == '\0')
 	{
-		// single quotes: no expansion, strip quotes
-		return (ft_strndup(word + 1, len - 2));
+		handle_simple_dollar(ctx);
+		return (1);
 	}
-	else if (word[0] == '"' && word[len - 1] == '"')
+	if (word[i + 1] == '$')
 	{
-		// double quotes: strip quotes and expand if starts with $
-		inner = ft_strndup(word + 1, len - 2);
-		if (inner && ft_strncmp(inner, "$?", 2) == 0 && inner[2] == '\0')
-		{
-			free(inner);
-			return (ft_itoa(g_exit_status));
-		}
-		if (inner && inner[0] == '$')
-		{
-			val = getenv(inner + 1);
-			free(inner);
-			if (val)
-				return (ft_strdup(val));
-			else
-				return (ft_strdup(""));
-		}
-		// no variable to expand, return as is
-		return (inner);
+		handle_simple_dollar(ctx);
+		return (2);
 	}
-	else if (word[0] == '$')
+	if (!*in_single)
+		return (handle_dollar(word, i, ctx));
+	return (handle_char(word, i, ctx));
+}
+
+char	*expand_word(const char *word, t_gc **gc, t_env *env)
+{
+	int				i;
+	bool			in_single;
+	bool			in_double;
+	t_expand_helper	ctx;
+	char			*res;
+
+	i = 0;
+	in_single = false;
+	in_double = false;
+	init_expand_ctx(&ctx, gc, env, &res);
+	while (word[i])
 	{
-		// unquoted variable
-		val = getenv(word + 1);
-		if (val)
-			return (ft_strdup(val));
+		update_quote_state(word[i], &in_single, &in_double);
+		if ((word[i] == '\'' && !in_double) || (word[i] == '"' && !in_single))
+			i++;
+		else if (word[i] == '$' && !in_single)
+			i += handle_expansion(word, i, &ctx, &in_single);
 		else
-			return (ft_strdup(""));
+			i = handle_char(word, i, &ctx);
 	}
-	// not a variable, return a copy of the word
-	return (ft_strdup(word));
+	return (res);
 }
